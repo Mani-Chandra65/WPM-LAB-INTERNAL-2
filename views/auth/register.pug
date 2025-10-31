@@ -1,0 +1,19 @@
+//- Last modified: October 14, 2025
+extends ../layout
+
+block content
+  h1.mb-4 Register
+  form(method='post' action='/auth/register' class='row g-3')
+    .col-md-6
+      label.form-label(for='username') Username
+      input.form-control(type='text' id='username' name='username' required)
+    .col-md-6
+      label.form-label(for='email') Email
+      input.form-control(type='email' id='email' name='email' required)
+    .col-12
+      label.form-label(for='password') Password
+      input.form-control(type='password' id='password' name='password' required)
+    .col-12
+      button.btn.btn-success(type='submit') Register
+  p.mt-3 Already have an account? 
+    a(href='/auth/login') Login

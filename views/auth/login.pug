@@ -1,0 +1,16 @@
+//- Last modified: October 14, 2025
+extends ../layout
+
+block content
+  h1.mb-4 Login
+  form(method='post' action='/auth/login' class='row g-3')
+    .col-12
+      label.form-label(for='username') Username
+      input.form-control(type='text' id='username' name='username' required)
+    .col-12
+      label.form-label(for='password') Password
+      input.form-control(type='password' id='password' name='password' required)
+    .col-12
+      button.btn.btn-primary(type='submit') Login
+  p.mt-3 Don't have an account? 
+    a(href='/auth/register') Register

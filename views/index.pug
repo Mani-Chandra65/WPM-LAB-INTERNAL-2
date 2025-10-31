@@ -1,0 +1,76 @@
+//- Last modified: October 14, 2025
+extends layout
+
+block content
+  // Hero Section
+  .hero-section.text-center.py-5.mb-5
+    .container
+      h1.display-3.fw-bold.mb-3 Build Your Personal Portfolio
+      p.lead.mb-4 Showcase your projects, share your blogs, and let the world see what you can do—all in one beautiful place.
+      if currentUser
+        .hero-actions
+          a.btn.btn-primary.btn-lg.me-2(href='/dashboard') Go to Dashboard
+          a.btn.btn-outline-light.btn-lg(href=`/portfolio/${currentUser.username}`) View Your Portfolio
+      else
+        .hero-actions
+          a.btn.btn-primary.btn-lg.me-2(href='/auth/register') Get Started Free
+          a.btn.btn-outline-light.btn-lg(href='/auth/login') Sign In
+
+  // Features Section
+  .features-section.py-5
+    .container
+      h2.text-center.mb-5 What You Can Do
+      .row.g-4
+        .col-md-4
+          .feature-card.card.h-100.text-center
+            .card-body.p-4
+              .feature-icon.mb-3
+                svg(width='48' height='48' fill='currentColor' viewBox='0 0 16 16')
+                  path(d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z')
+              h4.card-title.mb-3 Manage Projects
+              p.card-text.text-muted Showcase your best work with detailed project cards, tech stacks, live demos, and repository links.
+
+        .col-md-4
+          .feature-card.card.h-100.text-center
+            .card-body.p-4
+              .feature-icon.mb-3
+                svg(width='48' height='48' fill='currentColor' viewBox='0 0 16 16')
+                  path(d='M5 0h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H5z')
+                  path(d='M5 4h6v1H5V4zm0 2h6v1H5V6zm0 2h6v1H5V8z')
+              h4.card-title.mb-3 Write Blogs
+              p.card-text.text-muted Share your thoughts, tutorials, and insights with the world through beautifully formatted blog posts.
+
+        .col-md-4
+          .feature-card.card.h-100.text-center
+            .card-body.p-4
+              .feature-icon.mb-3
+                svg(width='48' height='48' fill='currentColor' viewBox='0 0 16 16')
+                  path(d='M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z')
+              h4.card-title.mb-3 Public Portfolio
+              p.card-text.text-muted Get a unique public URL to share with employers, clients, and collaborators.
+
+  // Stats Section
+  .stats-section.py-5.my-5
+    .container
+      .row.text-center
+        .col-md-4
+          .stat-block.mb-4
+            h2.display-4.fw-bold.text-primary ∞
+            p.lead Unlimited Projects
+        .col-md-4
+          .stat-block.mb-4
+            h2.display-4.fw-bold.text-primary ∞
+            p.lead Unlimited Blogs
+        .col-md-4
+          .stat-block.mb-4
+            h2.display-4.fw-bold.text-primary 100%
+            p.lead Free Forever
+
+  // CTA Section
+  if !currentUser
+    .cta-section.py-5.text-center
+      .container
+        .cta-card.card.p-5
+          h2.mb-3 Ready to Build Your Portfolio?
+          p.lead.mb-4 Join now and start showcasing your work in minutes.
+          a.btn.btn-primary.btn-lg(href='/auth/register') Create Your Account

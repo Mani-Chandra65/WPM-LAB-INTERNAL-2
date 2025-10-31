@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h1.mb-4 Edit Project
+  form(method='post' action=`/projects/${project._id}` class='row g-3')
+    .col-12
+      label.form-label(for='title') Title
+      input.form-control(type='text' id='title' name='title' required value=project.title)
+    .col-12
+      label.form-label(for='description') Description
+      textarea.form-control(id='description' name='description')= project.description
+    .col-12
+      label.form-label(for='technologies') Technologies (comma-separated)
+      input.form-control(type='text' id='technologies' name='technologies' value=(project.technologies || []).join(', '))
+    .col-md-6
+      label.form-label(for='repo') Repo URL
+      input.form-control(type='url' id='repo' name='repo' value=(project.links && project.links.repo) || '')
+    .col-md-6
+      label.form-label(for='demo') Demo URL
+      input.form-control(type='url' id='demo' name='demo' value=(project.links && project.links.demo) || '')
+    .col-12
+      button.btn.btn-primary(type='submit') Save

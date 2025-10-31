@@ -1,0 +1,44 @@
+extends ../layout
+
+block content
+  .row
+    .col-12
+      h1.mb-1= user.username
+      if user.resume && user.resume.url
+        p
+          a.btn.btn-sm.btn-outline-light(href=user.resume.url target='_blank') View Resume
+      hr
+  if projects.length
+    h2.mt-3.mb-2 Projects
+    .row
+      each p in projects
+        .col-md-6.col-lg-4
+          .card.mb-3
+            .card-body
+              h5.card-title= p.title
+              if p.technologies && p.technologies.length
+                p.text-muted.mb-1 Tech: #{p.technologies.join(', ')}
+              if p.description
+                p.card-text= p.description
+              if p.links && (p.links.repo || p.links.demo)
+                .d-flex.gap-2
+                  if p.links.repo
+                    a.btn.btn-sm.btn-outline-light(href=p.links.repo target='_blank') Repo
+                  if p.links.demo
+                    a.btn.btn-sm.btn-primary(href=p.links.demo target='_blank') Demo
+  else
+    p.text-muted No projects yet.
+
+  if blogs.length
+    h2.mt-4.mb-2 Blogs
+    .row
+      each b in blogs
+        .col-md-6
+          .card.mb-3
+            .card-body
+              h5.card-title= b.title
+              if b.tags && b.tags.length
+                p.text-muted.mb-1 Tags: #{b.tags.join(', ')}
+              p.card-text= (b.content || '').substring(0, 200) + (b.content && b.content.length > 200 ? '...' : '')
+  else
+    p.text-muted No blogs yet.

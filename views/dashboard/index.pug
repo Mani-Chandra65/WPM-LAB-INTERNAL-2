@@ -1,0 +1,54 @@
+//- Last modified: October 14, 2025
+extends ../layout
+
+block content
+  h1.mb-3 Dashboard
+  if user
+    p.lead Hello, #{user.username}
+  h2.mt-4.mb-2 Projects
+  p
+    a.btn.btn-primary(href='/projects/new') + New Project
+  if projects.length
+    .grid.cols-2
+      each p in projects
+        .card
+          h3= p.title
+          if p.technologies && p.technologies.length
+            p.muted Tech: #{p.technologies.join(', ')}
+          p= p.description
+          if p.links && (p.links.repo || p.links.demo)
+            p
+              if p.links.repo
+                a(href=p.links.repo target='_blank') Repo
+                |  
+              if p.links.demo
+                a(href=p.links.demo target='_blank') Demo
+          .d-flex.gap-2
+            a.btn.btn-sm.btn-outline-light(href=`/projects/${p._id}/edit`) Edit
+            form(action=`/projects/${p._id}/delete` method='post')
+              button.btn.btn-sm.btn-danger(type='submit') Delete
+  else
+    p.muted No projects yet.
+
+  h2.mt-5.mb-2 Blogs
+  p
+    a.btn.btn-primary(href='/blogs/new') + New Blog
+  if blogs.length
+    .grid.cols-2
+      each b in blogs
+        .card
+          h3= b.title
+          if b.tags && b.tags.length
+            p.muted Tags: #{b.tags.join(', ')}
+          p= b.content.substring(0, 160) + '...'
+          .d-flex.gap-2
+            a.btn.btn-sm.btn-outline-light(href=`/blogs/${b._id}/edit`) Edit
+            form(action=`/blogs/${b._id}/delete` method='post')
+              button.btn.btn-sm.btn-danger(type='submit') Delete
+  else
+    p.muted No blogs yet.
+
+  h2.mt-5 Public Portfolio
+  if user
+    p Your public URL: 
+      a(href=`/portfolio/${user.username}`) /portfolio/#{user.username}
